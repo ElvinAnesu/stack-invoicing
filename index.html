@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stack · Invoicing</title>
+<meta name="description" content="Stack — simple invoicing, payments, receipts and debt tracking.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M8 21l8 4 8-4M8 16l8 4 8-4M16 7l8 4-8 4-8-4z' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 17l8 4 8-4"/><path d="M4 12l8 4 8-4"/><path d="M12 3l8 4-8 4-8-4z"/></svg>
+      </div>
+      <div>
+        <div class="brand-name">Stack</div>
+        <div class="brand-sub">Invoicing</div>
+      </div>
+      <button class="icon-btn sidebar-close" data-action="toggle-sidebar" aria-label="Close menu">✕</button>
+    </div>
+
+    <nav class="nav" id="nav" aria-label="Main navigation"></nav>
+
+    <div class="sidebar-footer">
+      <label class="currency-label" for="currencySelect">
+        <span>Display currency</span>
+        <select id="currencySelect" class="currency-select"></select>
+      </label>
+      <div class="sidebar-actions">
+        <button class="side-btn" data-action="export-json">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+          Export JSON
+        </button>
+        <button class="side-btn" data-action="reset-demo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+          Reset Demo Data
+        </button>
+      </div>
+      <div class="sidebar-note">Data is stored locally in this browser.</div>
+    </div>
+  </aside>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop" data-action="toggle-sidebar"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" data-action="toggle-sidebar" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <div class="topbar-title">
+        <h1 id="pageTitle">Dashboard</h1>
+        <p id="pageSub"></p>
+      </div>
+      <div class="topbar-actions">
+        <div class="today-pill" id="todayPill"></div>
+        <button class="btn btn-primary" data-action="new-invoice">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          New Invoice
+        </button>
+      </div>
+    </header>
+    <main class="content" id="view"></main>
+  </div>
+</div>
+
+<div id="modalRoot"></div>
+<div id="drawerRoot"></div>
+<div id="toastRoot" class="toast-root" aria-live="polite"></div>
+<div id="printRoot" class="print-root"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
