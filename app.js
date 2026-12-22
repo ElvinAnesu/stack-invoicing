@@ -129,12 +129,13 @@
     const invByNum = Object.fromEntries(invoices.map((i) => [i.number.slice(-3), i]));
     pays.forEach(([seq, invNum, off, amount, method, reference]) => {
       const invoice = invByNum[invNum];
-      const amt = amount == null ? invoiceTotal(invoice) : amount;
+      const alreadyPaid = payments.filter((p) => p.invoiceId === invoice.id).reduce((s, p) => s + p.amount, 0);
+      const amt = amount == null ? round2(Math.max(0, invoiceTotal(invoice) - alreadyPaid)) : amount;
       const pid = 'pay_' + seq, rid = 'rcp_' + seq;
       payments.push({ id: pid, invoiceId: invoice.id, customerId: invoice.customerId, date: D(off), amount: round2(amt), method, reference, notes: '', receiptId: rid });
       receipts.push({ id: rid, number: 'RCP-2026-' + seq, paymentId: pid, invoiceId: invoice.id, customerId: invoice.customerId, date: D(off), amount: round2(amt), method });
     });
-    return { version: 1, settings: { currency: 'USD' }, customers, invoices, payments, receipts, seededOn: t };
+    return { version: 2, settings: { currency: 'USD' }, customers, invoices, payments, receipts, seededOn: t };
   }
 
   /* ---------------- State & persistence ---------------- */
@@ -149,6 +150,17 @@
           d.payments = d.payments || []; d.receipts = d.receipts || [];
           d.settings = Object.assign({ currency: 'USD' }, d.settings || {});
           if (!CURRENCIES[d.settings.currency]) d.settings.currency = 'USD';
+          if ((d.version || 1) < 2) {
+            const p6 = d.payments.find((p) => p.id === 'pay_006' && p.invoiceId === 'inv_007' && p.amount === 2000);
+            const p7 = d.payments.find((p) => p.id === 'pay_007' && p.invoiceId === 'inv_007' && p.amount === 3450);
+            if (p6 && p7) {
+              p7.amount = 1450;
+              const r7 = d.receipts.find((r) => r.id === 'rcp_007' && r.paymentId === 'pay_007' && r.amount === 3450);
+              if (r7) r7.amount = 1450;
+            }
+            d.version = 2;
+            save(d);
+          }
           return d;
         }
       }
